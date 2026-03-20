@@ -1,0 +1,183 @@
+{
+  "metadata_version": "1.0",
+  "created_at": "2026-03-17T07:50:13.219073",
+  "last_updated": "2026-03-17T08:25:03.515529",
+  "site_url": "https://mortgage.leumi.co.il/minisite/mortgage",
+  "pom_files": [
+    {
+      "url": "https://mortgage.leumi.co.il/minisite/mortgage",
+      "file_name": "MortgageRequestPage.js",
+      "file_path": "D:\\Leumi-UI-Test\\generated_tests\\mortgage.leumi.co.il\\playwright_tests\\pom_tests\\pom\\MortgageRequestPage.js"
+    },
+    {
+      "url": "https://leumimortgage.formtitan.com/ftproject/mortgagerequest/fte4e77550f5bf4fd49aac95e4b3d8d84b",
+      "file_name": "MortgageRequestPage.js",
+      "file_path": "D:\\Leumi-UI-Test\\generated_tests\\mortgage.leumi.co.il\\playwright_tests\\pom_tests\\pom\\MortgageRequestPage.js"
+    },
+    {
+      "url": "https://leumimortgage.formtitan.com/ftproject/mortgagerequest",
+      "file_name": "MortgageRequestPage.js",
+      "file_path": "D:\\Leumi-UI-Test\\generated_tests\\mortgage.leumi.co.il\\playwright_tests\\pom_tests\\pom\\MortgageRequestPage.js"
+    },
+    {
+      "url": "",
+      "file_name": "OTPPage.js",
+      "file_path": "D:\\Leumi-UI-Test\\generated_tests\\mortgage.leumi.co.il\\playwright_tests\\pom_tests\\pom\\OTPPage.js"
+    }
+  ],
+  "Login_File": {
+    "name": null,
+    "path": null,
+    "hash": null,
+    "agent_workflow_completed": false,
+    "agent_workflow_file_path": null,
+    "agent_interaction_file_path": null,
+    "agent_activity_summary": null,
+    "agent_activity_error": null,
+    "agent_activity_outcome": null,
+    "agent_recommendation": null,
+    "agent_completion_level": null,
+    "agent_steps_completed": null,
+    "execution_flow_file_path": null,
+    "systematic_selectors_file_path": null,
+    "scenario_name": null,
+    "scenario_file_path": null,
+    "test_generated": false,
+    "test_generation_error": null,
+    "test_file_path": null,
+    "test_executed_success": null,
+    "test_execution_error": null,
+    "pom_test_name": null,
+    "pom_test_file_path": null,
+    "pom_test_executed_success": null,
+    "pom_test_execution_error": null,
+    "pom_files": null
+  },
+  "User_Scenarios_File": [
+    {
+      "name": "mortgage.txt",
+      "path": "D:\\Leumi-UI-Test\\mortgage.txt",
+      "hash": "ff46f5b30989e9b58cc0a3bc987cd2f129f6e4310ff298bf4ed84b4dbc911b28",
+      "agent_workflow_completed": true,
+      "agent_workflow_file_path": "D:\\var\\tmp\\Roost\\RoostGPT\\roostui-test\\1773733795\\temp_info\\mortgage.leumi.co.il\\extracted_data\\interaction_data_23e710b8644788196338b8f2bf1ca4d25d122ec559fe6ad7f967b76995e501ba.json",
+      "agent_activity_summary": [
+        "The agent initiated the scenario by navigating to the Leumi mortgage site, closing the cookie banner, and progressing through the mortgage approval flow as described in the user scenario. The agent selected all scenario-required options (first home purchase, single borrower, non-contractor, no commitments), filled in all required forms, and provided appropriate test data at each step. Despite encountering several client-side validation errors in the personal information input fields, the agent applied multiple recovery attempts, including fallback values (Hebrew names, adjusting formatting), eventually resolving the blocking issues and proceeding through to the submission of contact details. The execution concluded with the display of the OTP code prompt, confirming that the business approval process was completed in accordance with the scenario's requirements."
+      ],
+      "agent_activity_error": [
+        "The main issue encountered was repeated client-side validation errors (Hebrew-only name input, ID number, date of birth format) between steps 38 and 52. The agent systematically reapplied input actions, used fallback Hebrew names, and reformatted input values until the form validation succeeded, allowing progression to the next steps. No unrecoverable errors were encountered, and the agent fully recovered to continue the workflow."
+      ],
+      "agent_activity_outcome": [
+        "The agent successfully achieved the final goal specified in the original user scenario: submitting the business approval flow for a digital client (first home, single borrower, no contractor, no commitments), culminating in the transition to the OTP code submission step."
+      ],
+      "agent_recommendation": "Review the frontend validation rules in the personal details section to clarify allowed input formats and error messaging. Consider strengthening pre-test input data sanitization to ensure compliance with locale-specific format requirements (e.g., enforcing Hebrew data for name fields). No further test reruns are necessary unless input field validation logic changes.",
+      "agent_completion_level": "complete",
+      "agent_steps_completed": null,
+      "execution_flow_file_path": "D:\\var\\tmp\\Roost\\RoostGPT\\roostui-test\\1773733795\\temp_info\\mortgage.leumi.co.il\\extracted_data\\site_analysis_execution_flow_49422c0e5e53bf64e81e670345039c3875b6743ab6cd6092790177fb75a4b43a.json",
+      "systematic_selectors_file_path": "D:\\var\\tmp\\Roost\\RoostGPT\\roostui-test\\1773733795\\temp_info\\mortgage.leumi.co.il\\extracted_data\\selectors\\systematic_selectors_49422c0e5e53bf64e81e670345039c3875b6743ab6cd6092790177fb75a4b43a.json",
+      "scenario_analysis_result_file_path": "D:\\var\\tmp\\Roost\\RoostGPT\\roostui-test\\1773733795\\temp_info\\mortgage.leumi.co.il\\extracted_data\\user_scenario_23e710b8644788196338b8f2bf1ca4d25d122ec559fe6ad7f967b76995e501ba.json",
+      "scenario_name": "first-time_buyer_-_end-to-end_mortgage_approval_journey",
+      "scenario_file_path": "scenarios\\first-time_buyer_-_end-to-end_mortgage_approval_jo.json",
+      "feature_file_path": "scenarios\\features\\Discovered_Workflow_First_Time_Buyer_End_to_End_Mo.feature",
+      "feature_file_name": "Discovered_Workflow_First_Time_Buyer_End_to_End_Mo.feature",
+      "test_generated": true,
+      "test_generation_error": null,
+      "test_name": "first_time_buyer___end_to_end_mortgage_approval_journey_pom.noauth.spec.js",
+      "test_file_path": "pom_tests\\first_time_buyer___end_to_end_mortgage_approval_journey_pom.noauth.spec.js",
+      "test_execution_error": null,
+      "test_executed_success": true,
+      "pom_test_name": "first_time_buyer___end_to_end_mortgage_approval_journey_pom.noauth.spec.js",
+      "pom_test_file_path": "pom_tests\\first_time_buyer___end_to_end_mortgage_approval_journey_pom.noauth.spec.js",
+      "pom_test_executed_success": true,
+      "pom_test_execution_error": null,
+      "pom_files": [
+        {
+          "url": "https://mortgage.leumi.co.il/minisite/mortgage",
+          "file_name": "MortgageRequestPage.js",
+          "file_path": "D:\\Leumi-UI-Test\\generated_tests\\mortgage.leumi.co.il\\playwright_tests\\pom_tests\\pom\\MortgageRequestPage.js"
+        },
+        {
+          "url": "https://leumimortgage.formtitan.com/ftproject/mortgagerequest/fte4e77550f5bf4fd49aac95e4b3d8d84b",
+          "file_name": "MortgageRequestPage.js",
+          "file_path": "D:\\Leumi-UI-Test\\generated_tests\\mortgage.leumi.co.il\\playwright_tests\\pom_tests\\pom\\MortgageRequestPage.js"
+        },
+        {
+          "url": "https://leumimortgage.formtitan.com/ftproject/mortgagerequest",
+          "file_name": "MortgageRequestPage.js",
+          "file_path": "D:\\Leumi-UI-Test\\generated_tests\\mortgage.leumi.co.il\\playwright_tests\\pom_tests\\pom\\MortgageRequestPage.js"
+        },
+        {
+          "url": "",
+          "file_name": "OTPPage.js",
+          "file_path": "D:\\Leumi-UI-Test\\generated_tests\\mortgage.leumi.co.il\\playwright_tests\\pom_tests\\pom\\OTPPage.js"
+        }
+      ]
+    }
+  ],
+  "Exploration_Scenarios": [],
+  "Discovered_Workflows": [],
+  "explore_focus_areas": [],
+  "Token_Usage": {
+    "cumulative": {
+      "input_tokens": 3149315,
+      "output_tokens": 80416,
+      "cached_input_tokens": 2348928,
+      "total_tokens": 3229731,
+      "total_cost_usd": 3.418566
+    },
+    "runs": [
+      {
+        "run_type": "generate",
+        "timestamp": "2026-03-17T08:25:03.498092",
+        "provider": "azure_open_ai",
+        "model": "gpt-4.1",
+        "input_tokens": 3149315,
+        "output_tokens": 80416,
+        "cached_input_tokens": 2348928,
+        "total_tokens": 3229731,
+        "cost_usd": 3.418566,
+        "sessions": {
+          "main_execution": {
+            "input": 0,
+            "output": 0,
+            "cost": 0.0
+          },
+          "extraction_agent": {
+            "input": 1148446,
+            "output": 23529,
+            "cost": 1.447748
+          },
+          "scenario_llm": {
+            "input": 29700,
+            "output": 14185,
+            "cost": 0.17288
+          },
+          "pom_gen_standalone_analyzer": {
+            "input": 311464,
+            "output": 3852,
+            "cost": 0.237296
+          },
+          "llm_call": {
+            "input": 45269,
+            "output": 2299,
+            "cost": 0.10893
+          },
+          "test_gen_pom_first_time_buyer___end_to_end_mortgage_approval_journey": {
+            "input": 233992,
+            "output": 2492,
+            "cost": 0.182448
+          },
+          "code_repair_first_time_buyer___end_to_end_mortgage_approval_journey_pom.noauth.spec.js": {
+            "input": 1375625,
+            "output": 32930,
+            "cost": 1.250594
+          },
+          "a11y_tree_filter": {
+            "input": 4819,
+            "output": 1129,
+            "cost": 0.01867
+          }
+        }
+      }
+    ]
+  }
+}

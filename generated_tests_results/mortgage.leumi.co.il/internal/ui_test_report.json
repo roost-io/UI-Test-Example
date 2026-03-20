@@ -1,0 +1,129 @@
+{
+  "login_scenario": "Skipped",
+  "workflow_completed": true,
+  "workflow_result": "PASS",
+  "workflow_error": "",
+  "login_agent_activity_summary": "Not available",
+  "user_scenario_agent_activity_summary": [
+    "The agent initiated the scenario by navigating to the Leumi mortgage site, closing the cookie banner, and progressing through the mortgage approval flow as described in the user scenario. The agent selected all scenario-required options (first home purchase, single borrower, non-contractor, no commitments), filled in all required forms, and provided appropriate test data at each step. Despite encountering several client-side validation errors in the personal information input fields, the agent applied multiple recovery attempts, including fallback values (Hebrew names, adjusting formatting), eventually resolving the blocking issues and proceeding through to the submission of contact details. The execution concluded with the display of the OTP code prompt, confirming that the business approval process was completed in accordance with the scenario's requirements."
+  ],
+  "generated_files": {
+    "feature_files": [],
+    "json_files": []
+  },
+  "scenarios": {},
+  "token_usage": {
+    "total": {
+      "input": 3149315,
+      "output": 80416,
+      "total": 3229731,
+      "cost": 3.418566,
+      "cached_input": 2348928
+    },
+    "sessions": {
+      "main_execution": {
+        "type": "root",
+        "input": 0,
+        "output": 0,
+        "total": 0,
+        "cost": 0.0,
+        "cached_input": 0,
+        "call_count": 0,
+        "start_time": 1773733813.2464077,
+        "end_time": 1773735903.4976726,
+        "duration": 2090.251264810562
+      },
+      "extraction_agent": {
+        "type": "auto_created",
+        "input": 1148446,
+        "output": 23529,
+        "total": 1171975,
+        "cost": 1.4477480000000003,
+        "cached_input": 691584,
+        "call_count": 60,
+        "start_time": 1773733830.1200256,
+        "end_time": null,
+        "duration": null
+      },
+      "scenario_llm": {
+        "type": "auto_created",
+        "input": 29700,
+        "output": 14185,
+        "total": 43885,
+        "cost": 0.17288,
+        "cached_input": 0,
+        "call_count": 1,
+        "start_time": 1773734727.599231,
+        "end_time": null,
+        "duration": null
+      },
+      "pom_gen_standalone_analyzer": {
+        "type": "test_generation",
+        "input": 311464,
+        "output": 3852,
+        "total": 315316,
+        "cost": 0.237296,
+        "cached_input": 277632,
+        "call_count": 9,
+        "start_time": 1773734727.6930687,
+        "end_time": null,
+        "duration": null
+      },
+      "llm_call": {
+        "type": "auto_created",
+        "input": 45269,
+        "output": 2299,
+        "total": 47568,
+        "cost": 0.10893,
+        "cached_input": 0,
+        "call_count": 2,
+        "start_time": 1773734790.8499725,
+        "end_time": null,
+        "duration": null
+      },
+      "test_gen_pom_first_time_buyer___end_to_end_mortgage_approval_journey": {
+        "type": "test_generation",
+        "input": 233992,
+        "output": 2492,
+        "total": 236484,
+        "cost": 0.182448,
+        "cached_input": 203648,
+        "call_count": 8,
+        "start_time": 1773734801.839524,
+        "end_time": null,
+        "duration": null
+      },
+      "code_repair_first_time_buyer___end_to_end_mortgage_approval_journey_pom.noauth.spec.js": {
+        "type": "code_repair",
+        "input": 1375625,
+        "output": 32930,
+        "total": 1408555,
+        "cost": 1.2505940000000002,
+        "cached_input": 1176064,
+        "call_count": 32,
+        "start_time": 1773734842.059905,
+        "end_time": 1773735903.3956578,
+        "duration": 1061.3357527256012
+      },
+      "a11y_tree_filter": {
+        "type": "auto_created",
+        "input": 4819,
+        "output": 1129,
+        "total": 5948,
+        "cost": 0.01867,
+        "cached_input": 0,
+        "call_count": 2,
+        "start_time": 1773734939.1445987,
+        "end_time": null,
+        "duration": null
+      }
+    },
+    "provider": "azure_open_ai",
+    "model": "gpt-4.1",
+    "timestamp": "2026-03-17T08:25:03.498092",
+    "cache_statistics": {
+      "total_cached_tokens": 2348928,
+      "cache_hit_rate_percent": 74.6
+    }
+  }
+}

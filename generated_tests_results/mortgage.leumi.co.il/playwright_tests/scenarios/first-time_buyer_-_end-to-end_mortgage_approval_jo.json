@@ -1,0 +1,1496 @@
+{
+  "site_url": "https://mortgage.leumi.co.il/minisite/mortgage",
+  "site_type": "unknown",
+  "site_category": "general",
+  "test_name": "first-time_buyer_-_end-to-end_mortgage_approval_journey",
+  "login_mechanisms": [
+    "site_navigation",
+    "content_browsing"
+  ],
+  "user_journeys": [
+    {
+      "workflow_type": "navigation_flow",
+      "path": [
+        "minisite",
+        "ftproject"
+      ],
+      "success_rate": "discovered_site_navigation",
+      "scenario_priority": "medium",
+      "description": "General website navigation and content discovery"
+    }
+  ],
+  "proposed_scenarios": [
+    {
+      "scenario_name": "Discovered Workflow: First-Time Buyer - End-to-End Mortgage Approval Journey",
+      "description": "Comprehensive test covering the first-time digital mortgage approval workflow for a single, individual, non-contractor, without commitments.",
+      "workflow_narrative": "A user wishes to secure a digital mortgage for their first and only property, without contractor involvement or existing commitments. They start from the homepage, close cookies, launch the mortgage journey, select relevant radio options, accurately fill, select, and validate city, price, and personal details fields, and finally arrive at the contact information screen, submitting their form and reaching the OTP code entry prompt. Several retries for personal information fields are required due to Hebrew-only validation, ensuring correct form submission under realistic conditions.",
+      "playwright_implementation_guidance": [
+        "Always use waitForSelector before fill/click actions, especially for popups (e.g., cookie consent).",
+        "Switch context to new tab after clicking 'בואו נתחיל'.",
+        "For personal info fields, use strict Hebrew-character input as required; validate form errors and retry.",
+        "For autocomplete fields (city), input then select from dropdown.",
+        "When reaching OTP screen, do not autofill code; instead, prompt for manual entry (‘OTP DETECTED: Use the OTP filling instructions provided.’).",
+        "Atomic step protocol: one action per field/button, no batching."
+      ],
+      "test_type": "e2e_business_workflow",
+      "priority": "critical",
+      "business_goal": "Verify users can complete the digital mortgage workflow from homepage to OTP step, including correct validation/selection, error handling, and input/consent steps.",
+      "user_story": "As a first-time individual homebuyer, I want to apply for mortgage approval online so that I can get business confirmation and next steps seamlessly without errors.",
+      "detailed_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to homepage",
+          "component": "Navigation",
+          "description": "Load homepage and wait for DOM content",
+          "expected_page_url": "https://mortgage.leumi.co.il/minisite/mortgage",
+          "verification_point": "Homepage loaded, cookie banner visible",
+          "business_impact": "Site accessibility and discoverability",
+          "selector": "page.goto('https://mortgage.leumi.co.il/minisite/mortgage', { waitUntil: 'domcontentloaded' })",
+          "confidence": 100,
+          "based_on_interaction": true,
+          "all_selectors": [],
+          "page_context": {
+            "suggested_page_class": "HomePage",
+            "page_url_pattern": "/"
+          },
+          "method_context": {
+            "suggested_method_name": "navigateToHomepage",
+            "action_type": "navigation"
+          }
+        },
+        {
+          "step_number": 2,
+          "action": "Close cookie banner",
+          "component": "Cookie Banner Close",
+          "description": "Click cookie consent 'Close' button",
+          "expected_page_url": "https://mortgage.leumi.co.il/minisite/mortgage",
+          "verification_point": "Cookie banner closed",
+          "business_impact": "Enables user journey and compliance",
+          "selector": "page.getByRole('button', { name: 'סגור' })",
+          "confidence": 99,
+          "based_on_interaction": true,
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('button', { name: 'סגור' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('button', { name: 'סגור', exact: true })",
+              "strategy": "aria_label_exact",
+              "confidence": 96,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('button', { name: 'סגור' })",
+              "strategy": "role_name",
+              "confidence": 95,
+              "is_unique": true
+            }
+          ],
+          "page_context": {
+            "suggested_page_class": "HomePage",
+            "page_url_pattern": "/"
+          },
+          "method_context": {
+            "suggested_method_name": "closeCookieBanner",
+            "action_type": "click"
+          }
+        },
+        {
+          "step_number": 3,
+          "action": "Click Start Approval Flow",
+          "component": "Start Approval Flow Button",
+          "description": "Click 'בואו נתחיל' to start approval process (opens new tab)",
+          "expected_page_url": "https://mortgage.leumi.co.il/minisite/mortgage",
+          "verification_point": "'בואו נתחיל' button clicked, new tab is opened",
+          "business_impact": "Launches workflow",
+          "selector": "page.getByRole('link', { name: 'לחץ להתחלת תהליך לקיחת משכנתא נפתח באתר חיצוני' })",
+          "confidence": 99,
+          "based_on_interaction": true,
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('link', { name: 'לחץ להתחלת תהליך לקיחת משכנתא נפתח באתר חיצוני' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('link', { name: /לחץ להתחלת תהליך לקיחת משכנתא  נפתח באתר חיצוני/ })",
+              "strategy": "aria_label_regex",
+              "confidence": 96,
+              "is_unique": false
+            },
+            {
+              "selector": "page.getByRole('link', { name: /לחץ להתחלת תהליך לקיחת משכנתא  נפתח באתר חיצוני/ })",
+              "strategy": "role_name_regex",
+              "confidence": 95,
+              "is_unique": false
+            }
+          ],
+          "page_context": {
+            "suggested_page_class": "HomePage",
+            "page_url_pattern": "/"
+          },
+          "method_context": {
+            "suggested_method_name": "startApprovalFlow",
+            "action_type": "click"
+          }
+        },
+        {
+          "step_number": 4,
+          "action": "Switch to new tab for form",
+          "component": "Tab Switch",
+          "description": "Switch context to the newly opened tab",
+          "expected_page_url": "https://leumimortgage.formtitan.com/ftproject/mortgagerequest",
+          "verification_point": "Mortgage request form visible ('על איזו עסקה מדובר?')",
+          "business_impact": "Allows main workflow to proceed",
+          "selector": "",
+          "confidence": 100,
+          "based_on_interaction": true,
+          "all_selectors": [],
+          "page_context": {
+            "suggested_page_class": "MortgageRequestPage",
+            "page_url_pattern": "/ftproject/mortgagerequest"
+          },
+          "method_context": {
+            "suggested_method_name": "switchToNewTab",
+            "action_type": "tab_switch"
+          }
+        },
+        {
+          "step_number": 5,
+          "action": "Select 'משכנתא לקניית דירה או בית קרקע'",
+          "component": "Transaction Type Selection",
+          "description": "Select radio for mortgage for home/land",
+          "expected_page_url": "https://leumimortgage.formtitan.com/ftproject/mortgagerequest",
+          "verification_point": "'משכנתא לקניית דירה או בית קרקע' radio selected",
+          "business_impact": "Transaction type selection",
+          "selector": "page.getByRole('radio', { name: 'משכנתא לקניית דירה או בית קרקע' })",
+          "confidence": 99,
+          "based_on_interaction": true,
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('radio', { name: 'משכנתא לקניית דירה או בית קרקע' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('radio', { name: /משכנתא לקניית דירה או בית קרקע/ })",
+              "strategy": "aria_label_regex",
+              "confidence": 96,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('radio', { name: /משכנתא לקניית דירה או בית קרקע/ })",
+              "strategy": "role_name_regex",
+              "confidence": 95,
+              "is_unique": true
+            }
+          ],
+          "page_context": {
+            "suggested_page_class": "MortgageRequestPage",
+            "page_url_pattern": "/ftproject/mortgagerequest"
+          },
+          "method_context": {
+            "suggested_method_name": "selectTransactionType",
+            "action_type": "click"
+          }
+        },
+        {
+          "step_number": 6,
+          "action": "Click 'קדימה'",
+          "component": "Transaction Type Page - קדימה Button",
+          "description": "Proceed to next step after transaction type",
+          "expected_page_url": "https://leumimortgage.formtitan.com/ftproject/mortgagerequest",
+          "verification_point": "Next page loads: 'מתי תכננת לבצע את העסקה?'",
+          "business_impact": "Workflow progress",
+          "selector": "page.getByRole('button', { name: 'קדימה' })",
+          "confidence": 99,
+          "based_on_interaction": true,
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('button', { name: 'קדימה' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('button', { name: 'קדימה', exact: true })",
+              "strategy": "aria_label_exact",
+              "confidence": 96,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('button', { name: 'קדימה' })",
+              "strategy": "role_name",
+              "confidence": 95,
+              "is_unique": true
+            }
+          ],
+          "page_context": {
+            "suggested_page_class": "MortgageRequestPage",
+            "page_url_pattern": "/ftproject/mortgagerequest"
+          },
+          "method_context": {
+            "suggested_method_name": "clickNext",
+            "action_type": "click"
+          }
+        },
+        {
+          "step_number": 7,
+          "action": "Select 'יותר מ-3 חודשים'",
+          "component": "Transaction Timing Radio Group",
+          "description": "Choose transaction timing: more than 3 months",
+          "expected_page_url": "https://leumimortgage.formtitan.com/ftproject/mortgagerequest",
+          "verification_point": "'יותר מ-3 חודשים' radio selected",
+          "business_impact": "Transaction timing chosen",
+          "selector": "page.getByRole('radio', { name: 'יותר מ-3 חודשים' })",
+          "confidence": 99,
+          "based_on_interaction": true,
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('radio', { name: 'יותר מ-3 חודשים' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('radio', { name: /יותר מ-3 חודשים/ })",
+              "strategy": "aria_label_regex",
+              "confidence": 96,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('radio', { name: /יותר מ-3 חודשים/ })",
+              "strategy": "role_name_regex",
+              "confidence": 95,
+              "is_unique": true
+            }
+          ],
+          "page_context": {
+            "suggested_page_class": "MortgageRequestPage",
+            "page_url_pattern": "/ftproject/mortgagerequest"
+          },
+          "method_context": {
+            "suggested_method_name": "selectTransactionTiming",
+            "action_type": "click"
+          }
+        },
+        {
+          "step_number": 8,
+          "action": "Click 'קדימה'",
+          "component": "Transaction Type Page - קדימה Button",
+          "description": "Go to property type screen",
+          "expected_page_url": "https://leumimortgage.formtitan.com/ftproject/mortgagerequest",
+          "verification_point": "'על איזה דירה אנחנו מדברים?' screen appears",
+          "business_impact": "Workflow progress",
+          "selector": "page.getByRole('button', { name: 'קדימה' })",
+          "confidence": 99,
+          "based_on_interaction": true,
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('button', { name: 'קדימה' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('button', { name: 'קדימה', exact: true })",
+              "strategy": "aria_label_exact",
+              "confidence": 96,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('button', { name: 'קדימה' })",
+              "strategy": "role_name",
+              "confidence": 95,
+              "is_unique": true
+            }
+          ],
+          "page_context": {
+            "suggested_page_class": "MortgageRequestPage",
+            "page_url_pattern": "/ftproject/mortgagerequest"
+          },
+          "method_context": {
+            "suggested_method_name": "clickNext",
+            "action_type": "click"
+          }
+        },
+        {
+          "step_number": 9,
+          "action": "Select 'דירה חדשה מקבלן'",
+          "component": "Property Type Radio Group",
+          "description": "Choose property type: new apartment from contractor",
+          "expected_page_url": "https://leumimortgage.formtitan.com/ftproject/mortgagerequest/fte4e77550f5bf4fd49aac95e4b3d8d84b",
+          "verification_point": "'דירה חדשה מקבלן' radio selected",
+          "business_impact": "Specifies property type",
+          "selector": "page.getByRole('radio', { name: 'דירה חדשה מקבלן' })",
+          "confidence": 99,
+          "based_on_interaction": true,
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('radio', { name: 'דירה חדשה מקבלן' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('radio', { name: /דירה חדשה מקבלן/ })",
+              "strategy": "aria_label_regex",
+              "confidence": 96,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('radio', { name: /דירה חדשה מקבלן/ })",
+              "strategy": "role_name_regex",
+              "confidence": 95,
+              "is_unique": true
+            }
+          ],
+          "page_context": {
+            "suggested_page_class": "MortgageRequestPage",
+            "page_url_pattern": "/fte4e77550f5bf4fd49aac95e4b3d8d84b"
+          },
+          "method_context": {
+            "suggested_method_name": "selectPropertyType",
+            "action_type": "click"
+          }
+        },
+        {
+          "step_number": 10,
+          "action": "Click 'המשך'",
+          "component": "Property Type Continue Button",
+          "description": "Continue to purchase purpose",
+          "expected_page_url": "https://leumimortgage.formtitan.com/ftproject/mortgagerequest/fte4e77550f5bf4fd49aac95e4b3d8d84b",
+          "verification_point": "'מה מטרת הרכישה?' screen visible",
+          "business_impact": "Workflow progress",
+          "selector": "page.getByRole('button', { name: 'המשך' })",
+          "confidence": 99,
+          "based_on_interaction": true,
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('button', { name: 'המשך' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('button', { name: 'המשך', exact: true })",
+              "strategy": "aria_label_exact",
+              "confidence": 96,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('button', { name: 'המשך' })",
+              "strategy": "role_name",
+              "confidence": 95,
+              "is_unique": true
+            }
+          ],
+          "page_context": {
+            "suggested_page_class": "MortgageRequestPage",
+            "page_url_pattern": "/fte4e77550f5bf4fd49aac95e4b3d8d84b"
+          },
+          "method_context": {
+            "suggested_method_name": "clickContinue",
+            "action_type": "click"
+          }
+        },
+        {
+          "step_number": 11,
+          "action": "Select 'דירה יחידה' (No property owned)",
+          "component": "Purchase Purpose Radio Group",
+          "description": "Choose purchase purpose: single property, not currently owned",
+          "expected_page_url": "https://leumimortgage.formtitan.com/ftproject/mortgagerequest/fte4e77550f5bf4fd49aac95e4b3d8d84b",
+          "verification_point": "'דירה יחידה' radio selected",
+          "business_impact": "Eligibility criteria established",
+          "selector": "page.getByRole('radio', { name: 'דירה יחידה' })",
+          "confidence": 99,
+          "based_on_interaction": true,
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('radio', { name: 'דירה יחידה' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('radio', { name: /דירה יחידה/ })",
+              "strategy": "aria_label_regex",
+              "confidence": 96,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('radio', { name: /דירה יחידה/ })",
+              "strategy": "role_name_regex",
+              "confidence": 95,
+              "is_unique": true
+            }
+          ],
+          "page_context": {
+            "suggested_page_class": "MortgageRequestPage",
+            "page_url_pattern": "/fte4e77550f5bf4fd49aac95e4b3d8d84b"
+          },
+          "method_context": {
+            "suggested_method_name": "selectPurchasePurpose",
+            "action_type": "click"
+          }
+        },
+        {
+          "step_number": 12,
+          "action": "Click 'המשך'",
+          "component": "Property Type Continue Button",
+          "description": "Continue to location selection",
+          "expected_page_url": "https://leumimortgage.formtitan.com/ftproject/mortgagerequest/fte4e77550f5bf4fd49aac95e4b3d8d84b",
+          "verification_point": "Location selection screen opens",
+          "business_impact": "Workflow progress",
+          "selector": "page.getByRole('button', { name: 'המשך' })",
+          "confidence": 99,
+          "based_on_interaction": true,
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('button', { name: 'המשך' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('button', { name: 'המשך', exact: true })",
+              "strategy": "aria_label_exact",
+              "confidence": 96,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('button', { name: 'המשך' })",
+              "strategy": "role_name",
+              "confidence": 95,
+              "is_unique": true
+            }
+          ],
+          "page_context": {
+            "suggested_page_class": "MortgageRequestPage",
+            "page_url_pattern": "/fte4e77550f5bf4fd49aac95e4b3d8d84b"
+          },
+          "method_context": {
+            "suggested_method_name": "clickContinue",
+            "action_type": "click"
+          }
+        },
+        {
+          "step_number": 13,
+          "action": "Input city ('אחיסמך'), select from dropdown",
+          "component": "City Selection Combobox",
+          "description": "Fill city field with 'אחיסמך', then select suggestion",
+          "expected_page_url": "https://leumimortgage.formtitan.com/ftproject/mortgagerequest/fte4e77550f5bf4fd49aac95e4b3d8d84b",
+          "verification_point": "'אחיסמך' suggestion selected",
+          "business_impact": "Property location accurately captured",
+          "selector": "page.getByRole('combobox', { name: 'עיר/יישוב' })",
+          "confidence": 99,
+          "based_on_interaction": true,
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('combobox', { name: 'עיר/יישוב' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('combobox', { name: /עיר/יישוב/ })",
+              "strategy": "aria_label_regex",
+              "confidence": 96,
+              "is_unique": false
+            },
+            {
+              "selector": "page.getByRole('combobox', { name: /עיר/יישוב/ })",
+              "strategy": "role_name_regex",
+              "confidence": 95,
+              "is_unique": false
+            }
+          ],
+          "page_context": {
+            "suggested_page_class": "MortgageRequestPage",
+            "page_url_pattern": "/fte4e77550f5bf4fd49aac95e4b3d8d84b"
+          },
+          "method_context": {
+            "suggested_method_name": "inputCity",
+            "action_type": "input"
+          }
+        },
+        {
+          "step_number": 14,
+          "action": "Select city suggestion 'אחיסמך'",
+          "component": "City Suggestion Dropdown",
+          "description": "Select 'אחיסמך' from dropdown",
+          "expected_page_url": "https://leumimortgage.formtitan.com/ftproject/mortgagerequest/fte4e77550f5bf4fd49aac95e4b3d8d84b",
+          "verification_point": "City suggestion selected",
+          "business_impact": "Accurate location set",
+          "selector": "page.getByRole('option', { name: 'אחיסמך' })",
+          "confidence": 99,
+          "based_on_interaction": true,
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('option', { name: 'אחיסמך' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('option', { name: 'אחיסמך' })",
+              "strategy": "role_name",
+              "confidence": 95,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByText('אחיסמך')",
+              "strategy": "text",
+              "confidence": 88,
+              "is_unique": true
+            }
+          ],
+          "page_context": {
+            "suggested_page_class": "MortgageRequestPage",
+            "page_url_pattern": "/fte4e77550f5bf4fd49aac95e4b3d8d84b"
+          },
+          "method_context": {
+            "suggested_method_name": "selectCitySuggestion",
+            "action_type": "click"
+          }
+        },
+        {
+          "step_number": 15,
+          "action": "Click 'המשך' to progress",
+          "component": "Property Type Continue Button",
+          "description": "Advance to 'רק אם ידוע לך, נשמח לדעת' screen",
+          "expected_page_url": "https://leumimortgage.formtitan.com/ftproject/mortgagerequest/fte4e77550f5bf4fd49aac95e4b3d8d84b",
+          "verification_point": "Location step confirmed",
+          "business_impact": "Scenario progress",
+          "selector": "page.getByRole('button', { name: 'המשך' })",
+          "confidence": 99,
+          "based_on_interaction": true,
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('button', { name: 'המשך' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('button', { name: 'המשך', exact: true })",
+              "strategy": "aria_label_exact",
+              "confidence": 96,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('button', { name: 'המשך' })",
+              "strategy": "role_name",
+              "confidence": 95,
+              "is_unique": true
+            }
+          ],
+          "page_context": {
+            "suggested_page_class": "MortgageRequestPage",
+            "page_url_pattern": "/fte4e77550f5bf4fd49aac95e4b3d8d84b"
+          },
+          "method_context": {
+            "suggested_method_name": "clickContinue",
+            "action_type": "click"
+          }
+        },
+        {
+          "step_number": 16,
+          "action": "Click 'המשך' without filling intermediate data",
+          "component": "Property Type Continue Button",
+          "description": "Skip optional info, continue to price",
+          "expected_page_url": "https://leumimortgage.formtitan.com/ftproject/mortgagerequest/fte4e77550f5bf4fd49aac95e4b3d8d84b",
+          "verification_point": "'מחיר למשתכן' selection appears",
+          "business_impact": "Workflow progress",
+          "selector": "page.getByRole('button', { name: 'המשך' })",
+          "confidence": 99,
+          "based_on_interaction": true,
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('button', { name: 'המשך' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('button', { name: 'המשך', exact: true })",
+              "strategy": "aria_label_exact",
+              "confidence": 96,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('button', { name: 'המשך' })",
+              "strategy": "role_name",
+              "confidence": 95,
+              "is_unique": true
+            }
+          ],
+          "page_context": {
+            "suggested_page_class": "MortgageRequestPage",
+            "page_url_pattern": "/fte4e77550f5bf4fd49aac95e4b3d8d84b"
+          },
+          "method_context": {
+            "suggested_method_name": "clickContinue",
+            "action_type": "click"
+          }
+        },
+        {
+          "step_number": 17,
+          "action": "Select 'לא' for מחיר למשתכן",
+          "component": "מחיר למשתכן Radio Group",
+          "description": "Select 'לא'",
+          "expected_page_url": "https://leumimortgage.formtitan.com/ftproject/mortgagerequest/fte4e77550f5bf4fd49aac95e4b3d8d84b",
+          "verification_point": "'לא' radio marked",
+          "business_impact": "Data capture for regulated program",
+          "selector": "page.getByRole('radio', { name: 'לא' })",
+          "confidence": 99,
+          "based_on_interaction": true,
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('radio', { name: 'לא' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('radio', { name: 'לא' })",
+              "strategy": "role_name",
+              "confidence": 95,
+              "is_unique": true
+            },
+            {
+              "selector": "page.locator('[role=\"radiogroup\"]').getByRole('radio', { name: 'לא' })",
+              "strategy": "parent_role_child_role",
+              "confidence": 88,
+              "is_unique": true
+            }
+          ],
+          "page_context": {
+            "suggested_page_class": "MortgageRequestPage",
+            "page_url_pattern": "/fte4e77550f5bf4fd49aac95e4b3d8d84b"
+          },
+          "method_context": {
+            "suggested_method_name": "selectPriceProgramOption",
+            "action_type": "click"
+          }
+        },
+        {
+          "step_number": 18,
+          "action": "Click 'המשך' after מחיר למשתכן selection",
+          "component": "Property Type Continue Button",
+          "description": "Proceed to property price input screen",
+          "expected_page_url": "https://leumimortgage.formtitan.com/ftproject/mortgagerequest/fte4e77550f5bf4fd49aac95e4b3d8d84b",
+          "verification_point": "'מה מחיר הדירה?' visible",
+          "business_impact": "Workflow progress",
+          "selector": "page.getByRole('button', { name: 'המשך' })",
+          "confidence": 99,
+          "based_on_interaction": true,
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('button', { name: 'המשך' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('button', { name: 'המשך', exact: true })",
+              "strategy": "aria_label_exact",
+              "confidence": 96,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('button', { name: 'המשך' })",
+              "strategy": "role_name",
+              "confidence": 95,
+              "is_unique": true
+            }
+          ],
+          "page_context": {
+            "suggested_page_class": "MortgageRequestPage",
+            "page_url_pattern": "/fte4e77550f5bf4fd49aac95e4b3d8d84b"
+          },
+          "method_context": {
+            "suggested_method_name": "clickContinue",
+            "action_type": "click"
+          }
+        },
+        {
+          "step_number": 19,
+          "action": "Input property price (2,000,000)",
+          "component": "Property Price Input",
+          "description": "Enter property price",
+          "expected_page_url": "https://leumimortgage.formtitan.com/ftproject/mortgagerequest/fte4e77550f5bf4fd49aac95e4b3d8d84b",
+          "verification_point": "Input box filled with value",
+          "business_impact": "Critical financial info captured",
+          "selector": "page.getByRole('textbox', { name: 'כאן כותבים את הסכום' })",
+          "confidence": 99,
+          "based_on_interaction": true,
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('textbox', { name: 'כאן כותבים את הסכום' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('textbox', { name: /כאן כותבים את הסכום/ })",
+              "strategy": "aria_label_regex",
+              "confidence": 96,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('textbox', { name: /כאן כותבים את הסכום/ })",
+              "strategy": "role_name_regex",
+              "confidence": 95,
+              "is_unique": true
+            }
+          ],
+          "page_context": {
+            "suggested_page_class": "MortgageRequestPage",
+            "page_url_pattern": "/fte4e77550f5bf4fd49aac95e4b3d8d84b"
+          },
+          "method_context": {
+            "suggested_method_name": "inputPropertyPrice",
+            "action_type": "input"
+          }
+        },
+        {
+          "step_number": 20,
+          "action": "Click 'המשך' after price input",
+          "component": "Property Type Continue Button",
+          "description": "Proceed to mortgagee selection",
+          "expected_page_url": "https://leumimortgage.formtitan.com/ftproject/mortgagerequest/fte4e77550f5bf4fd49aac95e4b3d8d84b",
+          "verification_point": "'מי לוקחים משכנתא?' visible",
+          "business_impact": "Scenario transition",
+          "selector": "page.getByRole('button', { name: 'המשך' })",
+          "confidence": 99,
+          "based_on_interaction": true,
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('button', { name: 'המשך' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('button', { name: 'המשך', exact: true })",
+              "strategy": "aria_label_exact",
+              "confidence": 96,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('button', { name: 'המשך' })",
+              "strategy": "role_name",
+              "confidence": 95,
+              "is_unique": true
+            }
+          ],
+          "page_context": {
+            "suggested_page_class": "MortgageRequestPage",
+            "page_url_pattern": "/fte4e77550f5bf4fd49aac95e4b3d8d84b"
+          },
+          "method_context": {
+            "suggested_method_name": "clickContinue",
+            "action_type": "click"
+          }
+        },
+        {
+          "step_number": 21,
+          "action": "Select 'רק אני' for mortgagees",
+          "component": "מי לוקחים משכנתא?",
+          "description": "Choose 'Just me' as mortgagee",
+          "expected_page_url": "https://leumimortgage.formtitan.com/ftproject/mortgagerequest/fte4e77550f5bf4fd49aac95e4b3d8d84b",
+          "verification_point": "'רק אני' radio selected",
+          "business_impact": "Loan eligibility and personal assignment",
+          "selector": "page.getByRole('radio', { name: 'רק אני' })",
+          "confidence": 99,
+          "based_on_interaction": true,
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('radio', { name: 'רק אני' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('radio', { name: /רק אני/ })",
+              "strategy": "aria_label_regex",
+              "confidence": 96,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('radio', { name: /רק אני/ })",
+              "strategy": "role_name_regex",
+              "confidence": 95,
+              "is_unique": true
+            }
+          ],
+          "page_context": {
+            "suggested_page_class": "MortgageRequestPage",
+            "page_url_pattern": "/fte4e77550f5bf4fd49aac95e4b3d8d84b"
+          },
+          "method_context": {
+            "suggested_method_name": "selectMortgagee",
+            "action_type": "click"
+          }
+        },
+        {
+          "step_number": 22,
+          "action": "Click 'המשך' (0 children)",
+          "component": "Property Type Continue Button",
+          "description": "Continue without adding children",
+          "expected_page_url": "https://leumimortgage.formtitan.com/ftproject/mortgagerequest/fte4e77550f5bf4fd49aac95e4b3d8d84b",
+          "verification_point": "'מה סכום ההכנסה החודשית (נטו)?' screen visible",
+          "business_impact": "Scenario progress",
+          "selector": "page.getByRole('button', { name: 'המשך' })",
+          "confidence": 99,
+          "based_on_interaction": true,
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('button', { name: 'המשך' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('button', { name: 'המשך', exact: true })",
+              "strategy": "aria_label_exact",
+              "confidence": 96,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('button', { name: 'המשך' })",
+              "strategy": "role_name",
+              "confidence": 95,
+              "is_unique": true
+            }
+          ],
+          "page_context": {
+            "suggested_page_class": "MortgageRequestPage",
+            "page_url_pattern": "/fte4e77550f5bf4fd49aac95e4b3d8d84b"
+          },
+          "method_context": {
+            "suggested_method_name": "clickContinue",
+            "action_type": "click"
+          }
+        },
+        {
+          "step_number": 23,
+          "action": "Input net income (40,000)",
+          "component": "Monthly Net Income",
+          "description": "Fill net income textbox",
+          "expected_page_url": "https://leumimortgage.formtitan.com/ftproject/mortgagerequest/fte4e77550f5bf4fd49aac95e4b3d8d84b",
+          "verification_point": "Income field populated",
+          "business_impact": "Financial eligibility captured",
+          "selector": "page.getByRole('textbox', { name: 'ממוצע נטו חודשי' })",
+          "confidence": 99,
+          "based_on_interaction": true,
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('textbox', { name: 'ממוצע נטו חודשי' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('textbox', { name: /ממוצע נטו חודשי/ })",
+              "strategy": "aria_label_regex",
+              "confidence": 96,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('textbox', { name: /ממוצע נטו חודשי/ })",
+              "strategy": "role_name_regex",
+              "confidence": 95,
+              "is_unique": true
+            }
+          ],
+          "page_context": {
+            "suggested_page_class": "MortgageRequestPage",
+            "page_url_pattern": "/fte4e77550f5bf4fd49aac95e4b3d8d84b"
+          },
+          "method_context": {
+            "suggested_method_name": "inputNetIncome",
+            "action_type": "input"
+          }
+        },
+        {
+          "step_number": 24,
+          "action": "Click 'המשך' after income input",
+          "component": "Property Type Continue Button",
+          "description": "Continue to commitments page",
+          "expected_page_url": "https://leumimortgage.formtitan.com/ftproject/mortgagerequest/fte4e77550f5bf4fd49aac95e4b3d8d84b",
+          "verification_point": "'מה סכום ההתחיבויות החודשיות שלך?' visible",
+          "business_impact": "Scenario progress",
+          "selector": "page.getByRole('button', { name: 'המשך' })",
+          "confidence": 99,
+          "based_on_interaction": true,
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('button', { name: 'המשך' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('button', { name: 'המשך', exact: true })",
+              "strategy": "aria_label_exact",
+              "confidence": 96,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('button', { name: 'המשך' })",
+              "strategy": "role_name",
+              "confidence": 95,
+              "is_unique": true
+            }
+          ],
+          "page_context": {
+            "suggested_page_class": "MortgageRequestPage",
+            "page_url_pattern": "/fte4e77550f5bf4fd49aac95e4b3d8d84b"
+          },
+          "method_context": {
+            "suggested_method_name": "clickContinue",
+            "action_type": "click"
+          }
+        },
+        {
+          "step_number": 25,
+          "action": "Click commitments checkbox (אין לי כרגע התחייבויות)",
+          "component": "Commitments Checkbox",
+          "description": "Check no commitments box",
+          "expected_page_url": "https://leumimortgage.formtitan.com/ftproject/mortgagerequest/fte4e77550f5bf4fd49aac95e4b3d8d84b",
+          "verification_point": "Commitments box checked",
+          "business_impact": "Eligibility attestations",
+          "selector": "page.getByRole('checkbox', { name: 'אין לי כרגע התחייבויות' })",
+          "confidence": 99,
+          "based_on_interaction": true,
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('checkbox', { name: 'אין לי כרגע התחייבויות' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('checkbox', { name: /אין לי כרגע התחייבויות/ })",
+              "strategy": "aria_label_regex",
+              "confidence": 96,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('checkbox', { name: /אין לי כרגע התחייבויות/ })",
+              "strategy": "role_name_regex",
+              "confidence": 95,
+              "is_unique": true
+            }
+          ],
+          "page_context": {
+            "suggested_page_class": "MortgageRequestPage",
+            "page_url_pattern": "/fte4e77550f5bf4fd49aac95e4b3d8d84b"
+          },
+          "method_context": {
+            "suggested_method_name": "checkNoCommitments",
+            "action_type": "click"
+          }
+        },
+        {
+          "step_number": 26,
+          "action": "Click 'המשך' after commitments",
+          "component": "Property Type Continue Button",
+          "description": "Proceed to personal details screen",
+          "expected_page_url": "https://leumimortgage.formtitan.com/ftproject/mortgagerequest/fte4e77550f5bf4fd49aac95e4b3d8d84b",
+          "verification_point": "Personal details form visible",
+          "business_impact": "Scenario progress",
+          "selector": "page.getByRole('button', { name: 'המשך' })",
+          "confidence": 99,
+          "based_on_interaction": true,
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('button', { name: 'המשך' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('button', { name: 'המשך', exact: true })",
+              "strategy": "aria_label_exact",
+              "confidence": 96,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('button', { name: 'המשך' })",
+              "strategy": "role_name",
+              "confidence": 95,
+              "is_unique": true
+            }
+          ],
+          "page_context": {
+            "suggested_page_class": "MortgageRequestPage",
+            "page_url_pattern": "/fte4e77550f5bf4fd49aac95e4b3d8d84b"
+          },
+          "method_context": {
+            "suggested_method_name": "clickContinue",
+            "action_type": "click"
+          }
+        },
+        {
+          "step_number": 27,
+          "action": "Input first name (strict Hebrew, use fallback as required)",
+          "component": "Personal Details Form",
+          "description": "Fill 'שם פרטי' textbox. Retry with value 'דני' or 'יוסי' if validation fails for non-Hebrew.",
+          "expected_page_url": "https://leumimortgage.formtitan.com/ftproject/mortgagerequest/fte4e77550f5bf4fd49aac95e4b3d8d84b",
+          "verification_point": "First name field filled and passes Hebrew validation",
+          "business_impact": "Personal identification",
+          "selector": "page.getByRole('textbox', { name: 'שם פרטי' })",
+          "confidence": 99,
+          "based_on_interaction": true,
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('textbox', { name: 'שם פרטי' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('textbox', { name: /שם פרטי/ })",
+              "strategy": "aria_label_regex",
+              "confidence": 96,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('textbox', { name: /שם פרטי/ })",
+              "strategy": "role_name_regex",
+              "confidence": 95,
+              "is_unique": true
+            }
+          ],
+          "page_context": {
+            "suggested_page_class": "MortgageRequestPage",
+            "page_url_pattern": "/fte4e77550f5bf4fd49aac95e4b3d8d84b"
+          },
+          "method_context": {
+            "suggested_method_name": "inputFirstName",
+            "action_type": "input"
+          }
+        },
+        {
+          "step_number": 28,
+          "action": "Input last name",
+          "component": "Personal Info Form - Last Name",
+          "description": "Fill 'שם משפחה' textbox with process.env.UI_LAST_NAME",
+          "expected_page_url": "https://leumimortgage.formtitan.com/ftproject/mortgagerequest/fte4e77550f5bf4fd49aac95e4b3d8d84b",
+          "verification_point": "Last name field correctly filled",
+          "business_impact": "Personal identification",
+          "selector": "page.getByRole('textbox', { name: 'שם משפחה' })",
+          "confidence": 99,
+          "based_on_interaction": true,
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('textbox', { name: 'שם משפחה' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('textbox', { name: /שם משפחה/ })",
+              "strategy": "aria_label_regex",
+              "confidence": 96,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('textbox', { name: /שם משפחה/ })",
+              "strategy": "role_name_regex",
+              "confidence": 95,
+              "is_unique": true
+            }
+          ],
+          "page_context": {
+            "suggested_page_class": "MortgageRequestPage",
+            "page_url_pattern": "/fte4e77550f5bf4fd49aac95e4b3d8d84b"
+          },
+          "method_context": {
+            "suggested_method_name": "inputLastName",
+            "action_type": "input"
+          }
+        },
+        {
+          "step_number": 29,
+          "action": "Input ID number",
+          "component": "Personal Info Form",
+          "description": "Fill 'מספר תעודת זהות' textbox with process.env.UI_ID_NUMBER",
+          "expected_page_url": "https://leumimortgage.formtitan.com/ftproject/mortgagerequest/fte4e77550f5bf4fd49aac95e4b3d8d84b",
+          "verification_point": "ID Number field filled and passes validation",
+          "business_impact": "Personal identification",
+          "selector": "page.getByRole('textbox', { name: 'מספר תעודת זהות' })",
+          "confidence": 99,
+          "based_on_interaction": true,
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('textbox', { name: 'מספר תעודת זהות' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('textbox', { name: /מספר תעודת זהות/ })",
+              "strategy": "aria_label_regex",
+              "confidence": 96,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('textbox', { name: /מספר תעודת זהות/ })",
+              "strategy": "role_name_regex",
+              "confidence": 95,
+              "is_unique": true
+            }
+          ],
+          "page_context": {
+            "suggested_page_class": "MortgageRequestPage",
+            "page_url_pattern": "/fte4e77550f5bf4fd49aac95e4b3d8d84b"
+          },
+          "method_context": {
+            "suggested_method_name": "inputIdNumber",
+            "action_type": "input"
+          }
+        },
+        {
+          "step_number": 30,
+          "action": "Input date of birth",
+          "component": "Personal Info Form - Date of Birth",
+          "description": "Fill 'תאריך לידה' textbox with process.env.UI_DATE_OF_BIRTH (retry as needed for format)",
+          "expected_page_url": "https://leumimortgage.formtitan.com/ftproject/mortgagerequest/fte4e77550f5bf4fd49aac95e4b3d8d84b",
+          "verification_point": "Date of Birth field correctly filled",
+          "business_impact": "Personal identification",
+          "selector": "page.getByRole('textbox', { name: 'תאריך לידה' })",
+          "confidence": 99,
+          "based_on_interaction": true,
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('textbox', { name: 'תאריך לידה' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('textbox', { name: /תאריך לידה/ })",
+              "strategy": "aria_label_regex",
+              "confidence": 96,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('textbox', { name: /תאריך לידה/ })",
+              "strategy": "role_name_regex",
+              "confidence": 95,
+              "is_unique": true
+            }
+          ],
+          "page_context": {
+            "suggested_page_class": "MortgageRequestPage",
+            "page_url_pattern": "/fte4e77550f5bf4fd49aac95e4b3d8d84b"
+          },
+          "method_context": {
+            "suggested_method_name": "inputDateOfBirth",
+            "action_type": "input"
+          }
+        },
+        {
+          "step_number": 31,
+          "action": "Click 'המשך' after personal details",
+          "component": "Property Type Continue Button",
+          "description": "Attempt to proceed past personal info screen (may require repeated retries due to validation)",
+          "expected_page_url": "https://leumimortgage.formtitan.com/ftproject/mortgagerequest/fte4e77550f5bf4fd49aac95e4b3d8d84b",
+          "verification_point": "Advance to contact details screen",
+          "business_impact": "Personal info validation and workflow progress",
+          "selector": "page.getByRole('button', { name: 'המשך' })",
+          "confidence": 99,
+          "based_on_interaction": true,
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('button', { name: 'המשך' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('button', { name: 'המשך', exact: true })",
+              "strategy": "aria_label_exact",
+              "confidence": 96,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('button', { name: 'המשך' })",
+              "strategy": "role_name",
+              "confidence": 95,
+              "is_unique": true
+            }
+          ],
+          "page_context": {
+            "suggested_page_class": "MortgageRequestPage",
+            "page_url_pattern": "/fte4e77550f5bf4fd49aac95e4b3d8d84b"
+          },
+          "method_context": {
+            "suggested_method_name": "clickContinue",
+            "action_type": "click"
+          }
+        },
+        {
+          "step_number": 32,
+          "action": "Input phone number",
+          "component": "Contact Info - Phone Number",
+          "description": "Input phone number field with process.env.UI_PHONE_NUMBER",
+          "expected_page_url": "https://leumimortgage.formtitan.com/ftproject/mortgagerequest/fte4e77550f5bf4fd49aac95e4b3d8d84b",
+          "verification_point": "Phone number field filled",
+          "business_impact": "Contact validation",
+          "selector": "page.getByRole('textbox', { name: 'טלפון נייד' })",
+          "confidence": 99,
+          "based_on_interaction": true,
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('textbox', { name: 'טלפון נייד' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('textbox', { name: /טלפון נייד/ })",
+              "strategy": "aria_label_regex",
+              "confidence": 96,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('textbox', { name: /טלפון נייד/ })",
+              "strategy": "role_name_regex",
+              "confidence": 95,
+              "is_unique": true
+            }
+          ],
+          "page_context": {
+            "suggested_page_class": "MortgageRequestPage",
+            "page_url_pattern": "/fte4e77550f5bf4fd49aac95e4b3d8d84b"
+          },
+          "method_context": {
+            "suggested_method_name": "inputPhoneNumber",
+            "action_type": "input"
+          }
+        },
+        {
+          "step_number": 33,
+          "action": "Input email address",
+          "component": "Contact Details - Email Field",
+          "description": "Fill email field with process.env.UI_EMAIL",
+          "expected_page_url": "https://leumimortgage.formtitan.com/ftproject/mortgagerequest/fte4e77550f5bf4fd49aac95e4b3d8d84b",
+          "verification_point": "Email field filled",
+          "business_impact": "Contact validation",
+          "selector": "page.getByRole('textbox', { name: 'מייל' })",
+          "confidence": 99,
+          "based_on_interaction": true,
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('textbox', { name: 'מייל' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('textbox', { name: 'מייל', exact: true })",
+              "strategy": "aria_label_exact",
+              "confidence": 96,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('textbox', { name: 'מייל' })",
+              "strategy": "role_name",
+              "confidence": 95,
+              "is_unique": true
+            }
+          ],
+          "page_context": {
+            "suggested_page_class": "MortgageRequestPage",
+            "page_url_pattern": "/fte4e77550f5bf4fd49aac95e4b3d8d84b"
+          },
+          "method_context": {
+            "suggested_method_name": "inputEmail",
+            "action_type": "input"
+          }
+        },
+        {
+          "step_number": 34,
+          "action": "Check consent checkbox",
+          "component": "Consent Checkbox",
+          "description": "Check consent for Ts&Cs and privacy policy (checkbox 'סימון V')",
+          "expected_page_url": "https://leumimortgage.formtitan.com/ftproject/mortgagerequest/fte4e77550f5bf4fd49aac95e4b3d8d84b",
+          "verification_point": "Consent checked",
+          "business_impact": "Compliance and authorization",
+          "selector": "page.getByRole('checkbox', { name: 'סימון V' })",
+          "confidence": 99,
+          "based_on_interaction": true,
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('checkbox', { name: 'סימון V' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('checkbox', { name: /סימון V מהווה אישור לכך שידועים לי ומוסכמים עליי תנאי השימוש ומדיניות הפרטיות של שירות משכנתא דיגיטלית, ובנוסף סימון V מהווה אישור לשירותי הבנקאות בתקשורת\\. תשומת הלב כי הוראות שירותי הבנקאות בתקשורת כלולות במסמך תנאי השימוש\\./ })",
+              "strategy": "aria_label_regex",
+              "confidence": 96,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('checkbox', { name: /סימון V מהווה אישור לכך שידועים לי ומוסכמים עליי תנאי השימוש ומדיניות הפרטיות של שירות משכנתא דיגיטלית, ובנוסף סימון V מהווה אישור לשירותי הבנקאות בתקשורת\\. תשומת הלב כי הוראות שירותי הבנקאות בתקשורת כלולות במסמך תנאי השימוש\\./ })",
+              "strategy": "role_name_regex",
+              "confidence": 95,
+              "is_unique": true
+            }
+          ],
+          "page_context": {
+            "suggested_page_class": "MortgageRequestPage",
+            "page_url_pattern": "/fte4e77550f5bf4fd49aac95e4b3d8d84b"
+          },
+          "method_context": {
+            "suggested_method_name": "checkConsent",
+            "action_type": "click"
+          }
+        },
+        {
+          "step_number": 35,
+          "action": "Click 'המשך' after contact info",
+          "component": "Property Type Continue Button",
+          "description": "Submit contact info form",
+          "expected_page_url": "https://leumimortgage.formtitan.com/ftproject/mortgagerequest/fte4e77550f5bf4fd49aac95e4b3d8d84b",
+          "verification_point": "Landing on OTP prompt screen",
+          "business_impact": "Workflow completion step before business review",
+          "selector": "page.getByRole('button', { name: 'המשך' })",
+          "confidence": 99,
+          "based_on_interaction": true,
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('button', { name: 'המשך' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('button', { name: 'המשך', exact: true })",
+              "strategy": "aria_label_exact",
+              "confidence": 96,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('button', { name: 'המשך' })",
+              "strategy": "role_name",
+              "confidence": 95,
+              "is_unique": true
+            }
+          ],
+          "page_context": {
+            "suggested_page_class": "MortgageRequestPage",
+            "page_url_pattern": "/fte4e77550f5bf4fd49aac95e4b3d8d84b"
+          },
+          "method_context": {
+            "suggested_method_name": "clickContinue",
+            "action_type": "click"
+          }
+        },
+        {
+          "step_number": 36,
+          "action": "Click 'המשך' to advance to OTP prompt",
+          "component": "Property Type Continue Button",
+          "description": "Final 'המשך' click to reach business completion and OTP code prompt",
+          "expected_page_url": "https://leumimortgage.formtitan.com/ftproject/mortgagerequest/fte4e77550f5bf4fd49aac95e4b3d8d84b",
+          "verification_point": "OTP code entry field appears",
+          "business_impact": "Workflow completion and security validation",
+          "selector": "page.getByRole('button', { name: 'המשך' })",
+          "confidence": 99,
+          "based_on_interaction": true,
+          "all_selectors": [
+            {
+              "selector": "page.getByRole('button', { name: 'המשך' })",
+              "strategy": "roost_primary",
+              "confidence": 99,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('button', { name: 'המשך', exact: true })",
+              "strategy": "aria_label_exact",
+              "confidence": 96,
+              "is_unique": true
+            },
+            {
+              "selector": "page.getByRole('button', { name: 'המשך' })",
+              "strategy": "role_name",
+              "confidence": 95,
+              "is_unique": true
+            }
+          ],
+          "page_context": {
+            "suggested_page_class": "MortgageRequestPage",
+            "page_url_pattern": "/fte4e77550f5bf4fd49aac95e4b3d8d84b"
+          },
+          "method_context": {
+            "suggested_method_name": "clickContinue",
+            "action_type": "click"
+          }
+        },
+        {
+          "step_number": 37,
+          "action": "OTP code entry required",
+          "component": "OTP Prompt",
+          "description": "OTP/Digital code screen must be handled with manual entry guidance.",
+          "expected_page_url": "https://leumimortgage.formtitan.com/ftproject/mortgagerequest/fte4e77550f5bf4fd49aac95e4b3d8d84b",
+          "verification_point": "OTP field visible and requires manual code input",
+          "business_impact": "Security compliance and user validation",
+          "selector": "",
+          "confidence": 100,
+          "based_on_interaction": false,
+          "all_selectors": [],
+          "page_context": {
+            "suggested_page_class": "OTPPage",
+            "page_url_pattern": "/fte4e77550f5bf4fd49aac95e4b3d8d84b"
+          },
+          "method_context": {
+            "suggested_method_name": "enterOTP",
+            "action_type": "manual"
+          },
+          "note": "⚠️ OTP DETECTED: Use the OTP filling instructions provided."
+        }
+      ],
+      "expected_results": [
+        "User completes mortgage workflow up to OTP prompt",
+        "Validation and errors are handled for Hebrew-only fields and format",
+        "Inputs match business rules and selectors precisely",
+        "No unexpected errors or failures"
+      ],
+      "edge_cases_to_test": [
+        "Slow network for form transitions or autocomplete dropdowns",
+        "Retries for personal info fields due to Hebrew/ID validation errors",
+        "Interruptions on tab switch",
+        "Consent checkbox unselected, assert error"
+      ],
+      "data_requirements": [
+        "Test accounts for valid UI variable values",
+        "Valid Hebrew first name ('דני', 'יוסי') for strict validation steps",
+        "Valid phone and email for contact info form"
+      ],
+      "prerequisites": [
+        "Site and form service accessible and responsive",
+        "Cookie banner must be handled",
+        "UI environment variables available for test data injection"
+      ],
+      "auth_required": false,
+      "starting_url": null
+    }
+  ],
+  "login_completion_state": "successful",
+  "analysis_timestamp": "2026-03-17T08:05:27.632896",
+  "confidence_score": 0.5,
+  "auth_required": false,
+  "starting_url": null
+}
