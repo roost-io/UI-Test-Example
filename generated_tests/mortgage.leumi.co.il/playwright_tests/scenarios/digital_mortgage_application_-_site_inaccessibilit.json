@@ -1,0 +1,112 @@
+{
+  "site_url": "https://mortgage.leumi.co.il/minisite/mortgage",
+  "site_type": "unknown",
+  "site_category": "general",
+  "test_name": "digital_mortgage_application_-_site_inaccessibility_handling",
+  "login_mechanisms": [
+    "site_navigation",
+    "content_browsing"
+  ],
+  "user_journeys": [
+    {
+      "workflow_type": "navigation_flow",
+      "path": [],
+      "success_rate": "discovered_site_navigation",
+      "scenario_priority": "medium",
+      "description": "General website navigation and content discovery"
+    }
+  ],
+  "proposed_scenarios": [
+    {
+      "scenario_name": "Discovered Workflow: Digital Mortgage Application - Site Inaccessibility Handling",
+      "description": "Test scenario for the digital mortgage application journey, focusing on site accessibility and initial navigation.",
+      "workflow_narrative": "The user attempts to start the digital mortgage application for a first and only home, but the site remains inaccessible after multiple waits and reloads. The scenario validates the system's ability to handle site inaccessibility gracefully.",
+      "playwright_implementation_guidance": [
+        "Use page.goto with extended timeout and domcontentloaded event.",
+        "Implement retries and waits for slow-loading SPAs.",
+        "Assert for presence of key interactive elements (e.g., 'עושים את הצעד הראשון לדירה' link) after navigation.",
+        "Fail test gracefully if interactive elements do not appear after reasonable retries."
+      ],
+      "test_type": "e2e_business_workflow",
+      "priority": "critical",
+      "business_goal": "Verify users can access the digital mortgage application and begin the workflow, or receive clear feedback if the site is unavailable.",
+      "user_story": "As a prospective homebuyer, I want to access the digital mortgage application so that I can begin the mortgage approval process online.",
+      "detailed_steps": [
+        {
+          "step_number": 1,
+          "action": "Navigate to homepage",
+          "component": "Navigation",
+          "description": "Load homepage",
+          "expected_page_url": "https://mortgage.leumi.co.il/minisite/mortgage",
+          "verification_point": "Page loaded",
+          "business_impact": "Site accessibility",
+          "selector": "page.goto('https://mortgage.leumi.co.il/minisite/mortgage', { waitUntil: 'domcontentloaded' })",
+          "confidence": 100,
+          "based_on_interaction": true,
+          "all_selectors": []
+        },
+        {
+          "step_number": 2,
+          "action": "Wait for interactive elements",
+          "component": "Wait",
+          "description": "Wait for the link 'עושים את הצעד הראשון לדירה' to appear",
+          "expected_page_url": "https://mortgage.leumi.co.il/minisite/mortgage",
+          "verification_point": "Link is visible",
+          "business_impact": "Workflow progress",
+          "selector": "await page.waitForSelector('text=עושים את הצעד הראשון לדירה', { timeout: 30000 })",
+          "all_selectors": [],
+          "confidence": 90,
+          "based_on_interaction": true
+        },
+        {
+          "step_number": 3,
+          "action": "Retry navigation if elements not visible",
+          "component": "Navigation",
+          "description": "Reload the page if interactive elements do not appear after waiting",
+          "expected_page_url": "https://mortgage.leumi.co.il/minisite/mortgage",
+          "verification_point": "Page reloads and elements appear",
+          "business_impact": "Site accessibility",
+          "selector": "await page.reload({ waitUntil: 'domcontentloaded' })",
+          "all_selectors": [],
+          "confidence": 80,
+          "based_on_interaction": true
+        },
+        {
+          "step_number": 4,
+          "action": "Fail gracefully if still inaccessible",
+          "component": "Error Handling",
+          "description": "Fail the test and report site inaccessibility if interactive elements are still missing",
+          "expected_page_url": "https://mortgage.leumi.co.il/minisite/mortgage",
+          "verification_point": "Error is reported",
+          "business_impact": "User receives clear feedback",
+          "selector": "// No selector; throw error or assert failure",
+          "all_selectors": [],
+          "confidence": 100,
+          "based_on_interaction": true
+        }
+      ],
+      "expected_results": [
+        "User is able to access the homepage and see the interactive elements to begin the workflow",
+        "If site is inaccessible, the test fails gracefully with a clear error"
+      ],
+      "edge_cases_to_test": [
+        "Slow network or delayed SPA rendering",
+        "Site returns empty page or fails to load interactive elements"
+      ],
+      "data_requirements": [
+        "Accessible test environment",
+        "No input data required if site is inaccessible"
+      ],
+      "prerequisites": [
+        "Site accessible"
+      ],
+      "auth_required": false,
+      "starting_url": null
+    }
+  ],
+  "login_completion_state": "successful",
+  "analysis_timestamp": "2026-03-22T06:01:09.849267",
+  "confidence_score": 0.5,
+  "auth_required": false,
+  "starting_url": null
+}

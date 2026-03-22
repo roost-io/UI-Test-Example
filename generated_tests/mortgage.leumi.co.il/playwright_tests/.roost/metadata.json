@@ -1,0 +1,82 @@
+{
+  "metadata_version": "1.0",
+  "created_at": "2026-03-22T05:58:32.185348",
+  "last_updated": "2026-03-22T06:01:21.510892",
+  "pom_files": [
+    {
+      "url": "https://mortgage.leumi.co.il/minisite/mortgage",
+      "file_name": "MortgageHomePage.js",
+      "file_path": "/var/tmp/Roost/RoostGPT/leumi-ui/b8d61c97-51d1-4978-ae49-324d1f087c48/source/UI-Test-Example/generated_tests/mortgage.leumi.co.il/playwright_tests/pom_tests/pom/MortgageHomePage.js"
+    }
+  ],
+  "Login_File": {
+    "name": null,
+    "path": null,
+    "hash": null,
+    "agent_workflow_completed": false,
+    "agent_workflow_file_path": null,
+    "agent_interaction_file_path": null,
+    "agent_activity_summary": null,
+    "agent_activity_error": null,
+    "agent_activity_outcome": null,
+    "agent_recommendation": null,
+    "agent_completion_level": null,
+    "agent_steps_completed": null,
+    "scenario_name": null,
+    "scenario_file_path": null,
+    "test_generated": false,
+    "test_generation_error": null,
+    "test_file_path": null,
+    "test_executed_success": null,
+    "test_execution_error": null,
+    "pom_test_name": null,
+    "pom_test_file_path": null,
+    "pom_test_executed_success": null,
+    "pom_test_execution_error": null,
+    "pom_files": null
+  },
+  "User_Scenarios_File": [
+    {
+      "name": "mortgage.txt",
+      "path": "/var/tmp/Roost/RoostGPT/leumi-ui/b8d61c97-51d1-4978-ae49-324d1f087c48/mortgage.txt",
+      "hash": "ff46f5b30989e9b58cc0a3bc987cd2f129f6e4310ff298bf4ed84b4dbc911b28",
+      "agent_workflow_completed": false,
+      "agent_workflow_file_path": "/var/tmp/Roost/RoostGPT/leumi-ui/b8d61c97-51d1-4978-ae49-324d1f087c48/temp_info/mortgage.leumi.co.il/extracted_data/interaction_data_f6e267e8859391826e7163612503abc177a02c898c8208944738f171c1da9abc.json",
+      "agent_activity_summary": [
+        "The agent initiated the scenario by navigating to the target URL and performed a series of wait actions to allow the page and its interactive elements to load. Despite multiple timed waits and a page reload, the agent was unable to locate the required link ('עושים את הצעד הראשון לדירה') necessary to proceed with the user scenario. The agent then attempted to diagnose the issue by searching for known problems with the site using external search engines. After all retries and diagnostic steps failed, the agent concluded the execution due to the site's inaccessibility."
+      ],
+      "agent_activity_error": [
+        "At Step 7, the agent encountered a critical issue: the required link ('עושים את הצעד הראשון לדירה') was not found on the page. The agent attempted to recover by reloading the page (Step 6) and performing additional searches for known site issues (Steps 8 and 9). Despite these recovery attempts, the agent was unable to proceed with the scenario steps due to persistent site inaccessibility."
+      ],
+      "agent_activity_outcome": [
+        "The agent was unable to achieve the goal specified in the Original User Scenario. The workflow could not progress beyond the initial navigation and waiting steps, as the critical interactive element was never found. No meaningful progress was made toward completing the scenario."
+      ],
+      "agent_recommendation": "Verify the availability and accessibility of the target site ('https://mortgage.leumi.co.il/minisite/mortgage'). Check for network issues, site downtime, or changes in the site's structure. If the site is operational, review the locator strategy for the required link. If the issue persists, escalate to the web application support team.",
+      "agent_completion_level": "failed",
+      "agent_steps_completed": null,
+      "scenario_analysis_result_file_path": "/var/tmp/Roost/RoostGPT/leumi-ui/b8d61c97-51d1-4978-ae49-324d1f087c48/temp_info/mortgage.leumi.co.il/extracted_data/user_scenario_f6e267e8859391826e7163612503abc177a02c898c8208944738f171c1da9abc.json",
+      "scenario_name": "digital_mortgage_application_-_site_inaccessibility_handling",
+      "scenario_file_path": "scenarios/digital_mortgage_application_-_site_inaccessibilit.json",
+      "feature_file_path": null,
+      "feature_file_name": null,
+      "test_generated": false,
+      "test_generation_error": null,
+      "test_name": null,
+      "test_file_path": null,
+      "test_execution_error": null,
+      "test_executed_success": null,
+      "pom_test_name": null,
+      "pom_test_file_path": null,
+      "pom_test_executed_success": null,
+      "pom_test_execution_error": null,
+      "pom_files": [
+        {
+          "url": "https://mortgage.leumi.co.il/minisite/mortgage",
+          "file_name": "MortgageHomePage.js",
+          "file_path": "/var/tmp/Roost/RoostGPT/leumi-ui/b8d61c97-51d1-4978-ae49-324d1f087c48/source/UI-Test-Example/generated_tests/mortgage.leumi.co.il/playwright_tests/pom_tests/pom/MortgageHomePage.js"
+        }
+      ]
+    }
+  ],
+  "Exploration_Scenarios": []
+}
